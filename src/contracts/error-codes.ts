@@ -1,0 +1,12 @@
+export const ErrorCode = {
+  CONFIG_ERROR: "CONFIG_ERROR",
+  AUTH_ERROR: "AUTH_ERROR",
+  NOT_FOUND: "NOT_FOUND",
+  AMBIGUOUS_MATCH: "AMBIGUOUS_MATCH",
+  VALIDATION_ERROR: "VALIDATION_ERROR",
+  RATE_LIMITED: "RATE_LIMITED",
+  API_ERROR: "API_ERROR",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+} as const;
+
+export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "filepath=\"$TOOL_INPUT_FILE_PATH$TOOL_INPUT_file_path\"; case \"$filepath\" in *.ts|*.json) npx biome check --write --no-errors-on-unmatched \"$filepath\" 2>/dev/null ;; esac; true",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "filepath=\"$TOOL_INPUT_FILE_PATH$TOOL_INPUT_file_path\"; case \"$filepath\" in src/commands/*) npx vitest run tests/contract/ --reporter=dot 2>&1 | tail -5 ;; esac; true",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "filepath=\"$TOOL_INPUT_FILE_PATH$TOOL_INPUT_file_path\"; case \"$filepath\" in *config.json|*.env|*.secret|*.pem|*.key|*credentials*) echo \"BLOCKED: refusing to edit sensitive file: $filepath\"; exit 1 ;; esac",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "filepath=\"$TOOL_INPUT_FILE_PATH$TOOL_INPUT_file_path\"; case \"$filepath\" in *package.json) echo \"BLOCKED: package.json edit requires explicit approval\"; exit 1 ;; esac",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

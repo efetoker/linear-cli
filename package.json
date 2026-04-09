@@ -1,0 +1,55 @@
+{
+  "name": "@efetoker/linear-cli",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Agent-first Linear CLI. Structured JSON output for AI coding agents and developers.",
+  "author": "Efe Toker <efetoker@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/efetoker/linear-cli.git"
+  },
+  "homepage": "https://github.com/efetoker/linear-cli",
+  "bugs": {
+    "url": "https://github.com/efetoker/linear-cli/issues"
+  },
+  "keywords": [
+    "linear",
+    "cli",
+    "api",
+    "ai-agent",
+    "project-management",
+    "issue-tracker"
+  ],
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "linear": "./dist/bin/linear.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli/main.ts",
+    "lint": "biome check src",
+    "format": "biome format --write src",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@linear/sdk": "80.1.0",
+    "commander": "14.0.3",
+    "env-paths": "4.0.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.10",
+    "@types/node": "latest",
+    "execa": "9.6.1",
+    "tsx": "4.21.0",
+    "typescript": "6.0.2",
+    "vitest": "4.1.3"
+  }
+}
